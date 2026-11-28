@@ -1,11 +1,22 @@
 # Awesome Playwright [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
-> A curated list of awesome tools, utils and projects using Playwright
+> Curated Playwright tools, plus a runnable browser test and a skill for gathering review evidence.
 
-[Playwright](https://github.com/microsoft/playwright) is a framework for Web Testing and Automation. It allows testing Chromium, Firefox and WebKit with a single API. Available for Node.js, Python, .NET and Java.
+The test failed. Can you show what the browser received and what the user saw?
+
+Start with a local orders page that can load, turn up empty, or lose its API. Run the [recovery recipe](recipes/orders-recovery/README.md), make the same check fail on purpose, and open the trace. When you need another tool, browse the [catalog](#contents).
+
+<p align="center">
+  <img src="assets/hero.png" width="880" alt="Pick a journey, run a browser test, and read the network response next to the visible outcome in a trace.">
+</p>
+
+This is a fork of [Max Schmitt's Awesome Playwright](https://github.com/mxschmitt/awesome-playwright). The catalog and its contributors come from that project. The recipe and evidence skill are additions by [Danilo Lapegna / DL Solutions](https://danilolapegna.com).
 
 ## Contents
 
+- [Start with a browser test](#start-with-a-browser-test)
+- [Choose a tool](#choose-a-tool)
+- [Use the skill in your project](#use-the-skill-in-your-project)
 - [Integrations](#integrations)
 - [Language Support](#language-support)
 - [Utils](#utils)
@@ -15,6 +26,58 @@
 - [Showcases](#showcases)
 - [Guides](#guides)
 - [Contribute](#contribute)
+
+## Start with a browser test
+
+<p align="left">
+  <a href="recipes/orders-recovery/README.md#capture-a-failing-trace"><img src="assets/trace.png" width="49%" alt="Read the trace. What did the browser see when the test failed?"></a>
+  <a href="recipes/orders-recovery/README.md#what-the-tests-prove"><img src="assets/recover.png" width="49%" alt="Test recovery. Can someone retry and get their data back?"></a>
+</p>
+
+Use Git, Node.js 20 or later, npm and Chromium. Setup downloads the tools. Tests run against the included local app.
+
+```bash
+git clone https://github.com/danilolapegna/awesome-playwright.git
+cd awesome-playwright/recipes/orders-recovery
+npm ci --ignore-scripts
+npx playwright install chromium
+npm test
+```
+
+Three tests should pass. Then choose the next step that matches your job:
+
+**[Read a failed trace](recipes/orders-recovery/README.md#capture-a-failing-trace).** Run `npm run test:fault`. It exits 1 because the fixture shows “No orders yet.” during an outage. In the saved trace, find the 503 response and the failed text assertion. This gives you a concrete handoff for a bug report.
+
+**[Test recovery](recipes/orders-recovery/README.md#what-the-tests-prove).** Start with the passing recovery test. Mock one 503 with [Playwright's routing API](https://playwright.dev/docs/mock), click Retry, and check that the next request loads an order. Copy the pattern when your app offers a retry after a failed read.
+
+## Choose a tool
+
+Playwright runs browser automation in Chromium, Firefox and WebKit. The recipe uses its Node.js test runner and Chromium. For work beyond the recipe, start with the smallest tool that does the job.
+
+**A test fails.** Open [Trace Viewer](https://playwright.dev/docs/trace-viewer) to compare the action, page snapshot and network response. Look through Reporters below when a team needs to compare runs over time.
+
+**A user journey needs coverage.** Start with [locators](https://playwright.dev/docs/locators) and [retrying assertions](https://playwright.dev/docs/test-assertions) on the expected outcome. Look through Integrations when you need a separate accessibility scanner or a mobile device.
+
+**An agent needs a live browser.** See AI & Agents for the official Playwright Agent CLI and MCP server. Choose the tool your agent host supports. Use the Markdown skill below when you want to guide how the agent writes and verifies a test.
+
+## Use the skill in your project
+
+[Playwright Evidence](skills/playwright-evidence/SKILL.md) is a single Markdown skill. It gives a coding agent a workflow for adding a check to your Playwright Test suite and proving that the check catches a deliberate fault.
+
+Use this in a project that already runs Playwright Test. For Claude Code, start from the parent directory of the project and replace `your-project` with its name. Skip the clone if the example checkout is already there. Review any existing `.claude/skills/playwright-evidence/` files first because the copy can overwrite them.
+
+```bash
+git clone https://github.com/danilolapegna/awesome-playwright.git
+cd your-project
+mkdir -p .claude/skills
+cp -R ../awesome-playwright/skills/playwright-evidence .claude/skills/
+```
+
+Reopen Claude Code from the project root and try:
+
+> Use playwright-evidence on our orders page. Find our existing Playwright tests, check what people see when the API is unavailable, and show that one deliberate fault makes the same check fail in a disposable fixture.
+
+You can also read the skill as a review checklist. For the review step, [Vibecoding Skill Pack](https://github.com/danilolapegna/vibecoding-skill-pack) shows how to tie the browser evidence to the release claim.
 
 ## Integrations
 
@@ -37,7 +100,7 @@
 
 ## Language Support
 
-- [Playwright](https://git.io/JT2bj) - Official Playwright in Node.js (JavaScript and TypeScript).
+- [Playwright](https://playwright.dev/docs/intro) - Official Playwright in Node.js (JavaScript and TypeScript).
 - [playwright-dotnet](https://github.com/microsoft/playwright-dotnet) - Official Playwright port to .NET.
 - [playwright-java](https://github.com/microsoft/playwright-java) - Official Playwright port to Java.
 - [playwright-python](https://github.com/microsoft/playwright-python) - Official Playwright port to Python.
@@ -136,4 +199,4 @@
 
 ## Contribute
 
-Contributions welcome! Read the [contribution guidelines](https://github.com/mxschmitt/awesome-playwright/blob/main/CONTRIBUTING.md) first.
+Read the [contribution guidelines](CONTRIBUTING.md) for where to send a catalog entry, a recipe fix, or a skill improvement.

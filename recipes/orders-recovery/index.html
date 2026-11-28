@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orders</title>
+</head>
+<body data-demo-fault="false">
+  <main>
+    <h1>Orders</h1>
+    <p role="status"></p>
+    <button type="button" hidden>Retry</button>
+    <ul aria-label="Orders"></ul>
+  </main>
+  <script>
+    const status = document.querySelector('[role="status"]');
+    const retry = document.querySelector('button');
+    const list = document.querySelector('ul');
+
+    async function loadOrders() {
+      retry.hidden = true;
+      status.textContent = 'Loading orders…';
+      list.replaceChildren();
+
+      try {
+        const response = await fetch('/api/orders');
+        if (!response.ok) throw new Error('Orders request failed');
+        const { orders } = await response.json();
+        for (const order of orders) {
+          const item = document.createElement('li');
+          item.textContent = `Order ${order.id}`;
+          list.append(item);
+        }
+        status.textContent = orders.length ? '' : 'No orders yet.';
+      } catch {
+        // The opt-in fault models a page that mistakes an outage for an empty list.
+        if (document.body.dataset.demoFault === 'true') {
+          status.textContent = 'No orders yet.';
+          return;
+        }
+        status.textContent = 'Orders are unavailable.';
+        retry.hidden = false;
+      }
+    }
+
+    retry.addEventListener('click', loadOrders);
+    loadOrders();
+  </script>
+</body>
+</html>

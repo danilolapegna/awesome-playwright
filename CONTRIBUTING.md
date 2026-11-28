@@ -1,25 +1,13 @@
-# Contribution Guidelines
+# Contributing
 
-Please note that this project is released with a
-[Contributor Code of Conduct](code-of-conduct.md). By participating in this
-project you agree to abide by its terms.
+Read the [code of conduct](CODE_OF_CONDUCT.md) before contributing.
 
----
+## Add a tool to the catalog
 
-Ensure your pull request adheres to the following guidelines:
+For a catalog-only change, send a pull request to [the upstream catalog](https://github.com/mxschmitt/awesome-playwright). Choose the category that matches the tool's main job. Link its documentation or repository, describe what it does with Playwright in one sentence, and check for an existing entry.
 
-- Make sure you take care of this
-- And this as well
-- And don't forget to check this
+## Improve a recipe or skill
 
-Thank you for your suggestions!
+Open a pull request against this fork. Tell the reviewer what behavior matters, how to run the example, and which assertion caught a deliberately wrong result. Keep examples local and use synthetic data. For the orders recipe, the [setup and trace instructions](recipes/orders-recovery/README.md) give the commands the reviewer should repeat.
 
-
-## Updating your PR
-
-A lot of times, making a PR adhere to the standards above can be difficult.
-If the maintainers notice anything that we'd like changed, we'll ask you to
-edit your PR before we merge it. There's no need to open a new PR, just edit
-the existing one. If you're not sure how to do that,
-[here is a guide](https://github.com/RichardLitt/knowledge/blob/master/github/amending-a-commit-guide.md)
-on the different ways you can update your PR so that we can merge it.
+A new recipe should teach a distinct operation a reader can use in an existing Playwright project. Link the smallest runnable example and mention the behavior it leaves untested.
