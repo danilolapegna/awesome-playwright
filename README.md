@@ -10,7 +10,7 @@ Start with a local orders page that can load, turn up empty, or lose its API. Ru
   <img src="assets/hero.png" width="880" alt="Pick a journey, run a browser test, and read the network response next to the visible outcome in a trace.">
 </p>
 
-This is a fork of [Max Schmitt's Awesome Playwright](https://github.com/mxschmitt/awesome-playwright). The catalog and its contributors come from that project. The recipe and evidence skill are additions by [Danilo Lapegna / DL Solutions](https://danilolapegna.com).
+This is a fork of [Max Schmitt's Awesome Playwright](https://github.com/mxschmitt/awesome-playwright). The catalog and its contributors come from that project. The recipe and evidence skill are additions by [Danilo Lapegna / DL Solutions](https://delightfulailabs.com).
 
 ## Contents
 
